@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14532d">
+  <title>KrishiVoice | Grain Storage Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">🌾</div>
+    <div class="brand-copy"><strong>KrishiVoice</strong><span>Smart grain storage assistant</span></div>
+    <span class="pilot-tag">PILOT</span>
+  </header>
+
+  <main class="shell">
+    <section class="welcome panel">
+      <div>
+        <p class="eyebrow">YOUR FARMING COMPANION</p>
+        <h1>Good day, farmer.</h1>
+        <p class="muted">Check your grain storage and get simple guidance in your language.</p>
+      </div>
+      <div class="sun-icon" aria-hidden="true">☀️</div>
+    </section>
+
+    <section class="panel language-panel">
+      <label for="language">Choose your language / ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ</label>
+      <select id="language">
+        <option value="en-IN">English</option>
+        <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+      </select>
+      <p class="tiny muted">Voice recognition support depends on your browser and device.</p>
+    </section>
+
+    <section class="panel voice-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">TALK TO KRISHIVOICE</p><h2>What would you like to check?</h2></div>
+        <span class="live-dot"></span>
+      </div>
+      <p class="muted">Tap the microphone and describe your grain storage. You can speak naturally.</p>
+      <button id="micButton" class="mic-button" type="button" aria-label="Start voice input">
+        <span id="micIcon">🎙️</span><span id="micLabel">Tap to speak</span>
+      </button>
+      <p id="voiceStatus" class="voice-status" role="status">Microphone is ready.</p>
+      <label for="farmerInput" class="field-label">Or type what you would say</label>
+      <textarea id="farmerInput" rows="3" placeholder="Example: I stored rice for two weeks. The room feels humid..."></textarea>
+      <div class="button-row">
+        <button id="analyseButton" class="primary-button" type="button">Check storage</button>
+        <button id="clearButton" class="secondary-button" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="panel readings-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">STORAGE CONDITIONS</p><h2>Enter your readings</h2></div>
+        <span class="sample-label">Sample / manual</span>
+      </div>
+      <div class="reading-grid">
+        <div class="field-card">
+          <label for="grainType">Grain type</label>
+          <select id="grainType">
+            <option value="Rice">Rice</option><option value="Wheat">Wheat</option>
+            <option value="Maize">Maize</option><option value="Other grain">Other grain</option>
+          </select>
+        </div>
+        <div class="field-card">
+          <label for="daysStored">Days in storage</label>
+          <input id="daysStored" type="number" min="0" max="3650" value="14">
+        </div>
+        <div class="field-card">
+          <label for="temperature">Temperature (°C)</label>
+          <input id="temperature" type="number" min="-10" max="70" step="0.1" value="30">
+        </div>
+        <div class="field-card">
+          <label for="humidity">Relative humidity (%)</label>
+          <input id="humidity" type="number" min="0" max="100" step="1" value="75">
+        </div>
+      </div>
+      <fieldset class="signs-field">
+        <legend>Have you noticed any of these signs?</legend>
+        <label class="check-option"><input type="checkbox" id="dampSign"> Dampness or wet grains</label>
+        <label class="check-option"><input type="checkbox" id="smellSign"> Unusual or musty smell</label>
+        <label class="check-option"><input type="checkbox" id="colourSign"> Discolouration or visible mould</label>
+        <label class="check-option"><input type="checkbox" id="pestSign"> Insects or pests</label>
+      </fieldset>
+      <p class="tiny muted">No sensor is connected in this demo. Entered values are sample/manual readings.</p>
+    </section>
+
+    <section id="resultPanel" class="panel result-panel" aria-live="polite">
+      <div class="section-heading"><div><p class="eyebrow">YOUR STORAGE CHECK</p><h2>Assessment</h2></div><span id="riskBadge" class="risk-badge neutral">Not checked</span></div>
+      <p id="resultSummary" class="result-summary">Your assessment will appear here after you check your storage.</p>
+      <div class="result-metrics">
+        <div><span>Temperature</span><strong id="resultTemp">—</strong></div>
+        <div><span>Humidity</span><strong id="resultHumidity">—</strong></div>
+        <div><span>Grain</span><strong id="resultGrain">—</strong></div>
+      </div>
+      <h3>Recommended next steps</h3>
+      <ul id="recommendations"><li>Enter your readings and select “Check storage”.</li></ul>
+      <div class="button-row">
+        <button id="speakResult" class="primary-button" type="button">🔊 Hear advice</button>
+        <button id="stopSpeech" class="secondary-button" type="button">Stop audio</button>
+      </div>
+      <p class="disclaimer">Important: This is an educational screening aid, not a laboratory test. Temperature and humidity alone cannot confirm grain spoilage. Inspect grain and consult a local agricultural expert when concerned.</p>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading"><div><p class="eyebrow">YOUR RECENT CHECKS</p><h2>Storage history</h2></div><button id="clearHistory" class="text-button" type="button">Clear history</button></div>
+      <div id="historyList" class="history-list"><p class="muted">No checks yet. Your recent checks will appear here.</p></div>
+    </section>
+
+    <section class="help-strip">
+      <span>💡</span><p><strong>Tip:</strong> Keep grain dry, use clean storage containers, and inspect stored grain regularly.</p>
+    </section>
+  </main>
+
+  <footer><p>KrishiVoice prototype · Built for Voice-First India</p><p>Demo data only · No sensor or cloud service connected</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>

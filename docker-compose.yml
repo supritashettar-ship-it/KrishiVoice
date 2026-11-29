@@ -1,0 +1,7 @@
+services:
+  krishivoice:
+    build: .
+    container_name: krishivoice
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
